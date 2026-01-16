@@ -1,0 +1,229 @@
+#include <iostream>
+#include <string>
+#include <limits>
+
+using namespace std;
+
+// Функция для очистки консоли (кроссплатформенная)
+void clearConsole() {
+    // Для Windows
+    #ifdef _WIN32
+        system("cls");
+    // Для Linux и macOS
+    #else
+        system("clear");
+    #endif
+}
+
+// Функция для рисования линии
+void drawLine(int length, char texture) {
+    for (int i = 0; i < length; i++) {
+        cout << texture << " ";
+    }
+    cout << endl;
+}
+
+// Функция для рисования заполненного квадрата
+void drawFilledSquare(int size, char texture) {
+    for (int i = 0; i < size; i++) {
+        for (int j = 0; j < size; j++) {
+            cout << texture << " ";
+        }
+        cout << endl;
+    }
+}
+
+// Функция для рисования пустого квадрата
+void drawEmptySquare(int size, char texture) {
+    for (int i = 0; i < size; i++) {
+        for (int j = 0; j < size; j++) {
+            if (i == 0 || i == size - 1 || j == 0 || j == size - 1) {
+                cout << texture << " ";
+            } else {
+                cout << ". ";
+            }
+        }
+        cout << endl;
+    }
+}
+
+// Функция для рисования заполненного прямоугольника
+void drawFilledRectangle(int width, int height, char texture) {
+    for (int i = 0; i < height; i++) {
+        for (int j = 0; j < width; j++) {
+            cout << texture << " ";
+        }
+        cout << endl;
+    }
+}
+
+// Функция для рисования пустого прямоугольника
+void drawEmptyRectangle(int width, int height, char texture) {
+    for (int i = 0; i < height; i++) {
+        for (int j = 0; j < width; j++) {
+            if (i == 0 || i == height - 1 || j == 0 || j == width - 1) {
+                cout << texture << " ";
+            } else {
+                cout << ". ";
+            }
+        }
+        cout << endl;
+    }
+}
+
+// Основная функция программы
+int main() {
+    int choice, type, width, height, size;
+    char texture;
+    
+    // Основное меню программы
+    while (true) {
+        clearConsole();
+        cout << "[ + ] Программа - \"Геометрические фигуры\"\n\n";
+        cout << "[ 1 ] Линия\n";
+        cout << "[ 2 ] Квадрат\n";
+        cout << "[ 3 ] Прямоугольник\n\n";
+        cout << "[ 0 ] Выход\n\n";
+        cout << "[ + ] Выберите фигуру: ";
+        
+        // Проверка корректности ввода
+        while (!(cin >> choice) || (choice < 0 || choice > 3)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "[!] Неверный выбор. Пожалуйста, выберите от 0 до 3: ";
+        }
+        
+        // Выход из программы
+        if (choice == 0) {
+            cout << "\n[ + ] Выход из программы. До свидания!\n";
+            break;
+        }
+        
+        // Очистка консоли после выбора фигуры
+        clearConsole();
+        
+        // Обработка выбора фигуры
+        switch (choice) {
+            case 1: // Линия
+                cout << "[ + ] Фигура: \"Линия\"\n\n";
+                cout << "[ 1 ] Заполненный\n";
+                cout << "[ 2 ] Пустой\n\n";
+                cout << "[ + ] Выберите тип: ";
+                
+                // Проверка корректности ввода типа
+                while (!(cin >> type) || (type != 1 && type != 2)) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "[!] Неверный выбор. Пожалуйста, выберите 1 или 2: ";
+                }
+                
+                clearConsole();
+                cout << "[ + ] Фигура: \"Линия\"\n\n";
+                
+                // Ввод параметров линии
+                cout << "[ + ] Длина: ";
+                while (!(cin >> size) || size <= 0) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "[!] Длина должна быть положительным числом: ";
+                }
+                
+                cout << "[ + ] Текстура: ";
+                cin >> texture;
+                
+                // Отрисовка линии
+                clearConsole();
+                cout << "[ + ] Результат:\n\n";
+                drawLine(size, texture);
+                break;
+                
+            case 2: // Квадрат
+                cout << "[ + ] Фигура: \"Квадрат\"\n\n";
+                cout << "[ 1 ] Заполненный\n";
+                cout << "[ 2 ] Пустой\n\n";
+                cout << "[ + ] Выберите тип: ";
+                
+                // Проверка корректности ввода типа
+                while (!(cin >> type) || (type != 1 && type != 2)) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "[!] Неверный выбор. Пожалуйста, выберите 1 или 2: ";
+                }
+                
+                clearConsole();
+                cout << "[ + ] Фигура: \"Квадрат\"\n\n";
+                
+                // Ввод параметров квадрата
+                cout << "[ + ] Размер: ";
+                while (!(cin >> size) || size <= 0) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "[!] Размер должен быть положительным числом: ";
+                }
+                
+                cout << "[ + ] Текстура: ";
+                cin >> texture;
+                
+                // Отрисовка квадрата
+                clearConsole();
+                cout << "[ + ] Результат:\n\n";
+                if (type == 1) {
+                    drawFilledSquare(size, texture);
+                } else {
+                    drawEmptySquare(size, texture);
+                }
+                break;
+                
+            case 3: // Прямоугольник
+                cout << "[ + ] Фигура: \"Прямоугольник\"\n\n";
+                cout << "[ 1 ] Заполненный\n";
+                cout << "[ 2 ] Пустой\n\n";
+                cout << "[ + ] Выберите тип: ";
+                
+                // Проверка корректности ввода типа
+                while (!(cin >> type) || (type != 1 && type != 2)) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "[!] Неверный выбор. Пожалуйста, выберите 1 или 2: ";
+                }
+                
+                clearConsole();
+                cout << "[ + ] Фигура: \"Прямоугольник\"\n\n";
+                
+                // Ввод параметров прямоугольника
+                cout << "[ + ] Ширина: ";
+                while (!(cin >> width) || width <= 0) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "[!] Ширина должна быть положительным числом: ";
+                }
+                
+                cout << "[ + ] Высота: ";
+                while (!(cin >> height) || height <= 0) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "[!] Высота должна быть положительным числом: ";
+                }
+                
+                cout << "[ + ] Текстура: ";
+                cin >> texture;
+                
+                // Отрисовка прямоугольника
+                clearConsole();
+                cout << "[ + ] Результат:\n\n";
+                if (type == 1) {
+                    drawFilledRectangle(width, height, texture);
+                } else {
+                    drawEmptyRectangle(width, height, texture);
+                }
+                break;
+        }
+        
+        // Пауза перед возвратом в меню
+        cout << "\n\n[ + ] Нажмите Enter для возврата в меню...";
+        cin.ignore();
+        cin.get();
+    }
+    
+    return 0;
+}
